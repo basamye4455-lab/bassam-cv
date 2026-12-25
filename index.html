@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بسام صالح الحسين | السيرة الذاتية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #f2eee4;
+    --surface: #fbf9f4;
+    --surface-soft: #eae4d6;
+    --ink: #1a2821;
+    --muted: #5d6962;
+    --accent: #183e2f;
+    --accent-2: #245743;
+    --gold: #c39d52;
+    --gold-text: #9c7936;
+    --line: #dfd8c7;
+    --danger: #b42318;
+    --bar-h: 60px;
+}
+
+body.dark {
+    --bg: #0f1613;
+    --surface: #17221d;
+    --surface-soft: #1d2b24;
+    --ink: #efe9da;
+    --muted: #b6bfb8;
+    --accent: #245743;
+    --accent-2: #2f6c54;
+    --gold: #d5b26a;
+    --gold-text: #dfc07d;
+    --line: #2a3a32;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+/* مؤشر ماوس على شكل لابتوب */
+body, a, button, .card-media, .hero-avatar {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24' fill='%23183e2f' stroke='%23c39d52' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='12' rx='2'/><path d='M2 20h20'/></svg>") 4 4, auto;
+}
+
+section[id] {
+    scroll-margin-top: calc(var(--bar-h) + 20px);
+}
+
+body {
+    font-family: 'Cairo', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.85;
+    transition: background .25s ease, color .25s ease;
+    overflow-x: hidden;
+}
+
+/* شريط علوي واحد مرتب على سطر واحد */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--bar-h);
+    background: rgba(24, 62, 47, 0.96);
+    backdrop-filter: blur(8px);
+    color: #f4efe4;
+    border-bottom: 1px solid rgba(195,157,82,0.25);
+}
+
+.topbar-inner {
+    max-width: 1180px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: nowrap;
+}
+
+.brand {
+    font-weight: 800;
+    font-size: 15.5px;
+    color: var(--gold);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    min-width: 0;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+
+.nav-links a {
+    color: #efeae0;
+    text-decoration: none;
+    font-size: 12.8px;
+    font-weight: 700;
+    white-space: nowrap;
+    padding: 5px 10px;
+    border-radius: 999px;
+    transition: .2s;
+    flex-shrink: 0;
+}
+.nav-links a:hover,
+.nav-links a.active {
+    color: #f7e9c6;
+    background: rgba(195, 157, 82, 0.22);
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    flex-wrap: nowrap;
+}
+
+.icon-btn {
+    border: 1px solid rgba(236,224,196,0.32);
+    background: rgba(255,255,255,0.08);
+    color: #f6f2e8;
+    height: 34px;
+    padding: 0 11px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: .2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.icon-btn:hover {
+    background: rgba(195, 157, 82, 0.25);
+    border-color: var(--gold);
+    color: #fff3d6;
+}
+
+.theme-toggle {
+    width: 36px;
+    padding: 0;
+    font-size: 17px;
+}
+
+/* الواجهة الافتتاحية مع سلايدر الخلفيات (كل 2.5 ثانية) */
+.hero {
+    position: relative;
+    min-height: 460px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #143327;
+    color: #f6f2e8;
+}
+
+.hero-slides {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity .8s ease, transform 2.6s ease;
+}
+.hero-slide.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, rgba(16, 42, 32, 0.89), rgba(20, 50, 38, 0.65));
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 1180px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 72px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+.hero-text { max-width: 680px; }
+
+.hero-kicker {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+    border: 1px solid rgba(195,157,82,0.5);
+    background: rgba(15, 38, 29, 0.5);
+    padding: 4px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 12px;
+    color: #f7e9c6;
+}
+
+.hero p {
+    font-size: 15.5px;
+    color: #e8e2d5;
+    max-width: 560px;
+}
+
+.hero-avatar {
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    border: 3px solid rgba(195,157,82,0.85);
+    background: rgba(255,255,255,0.1);
+    display: grid;
+    place-items: center;
+    font-size: 46px;
+    font-weight: 800;
+    color: var(--gold);
+    overflow: hidden;
+    flex-shrink: 0;
+    transition: transform .35s ease;
+}
+.hero-avatar:hover { transform: scale(1.05); }
+.hero-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.slider-dots {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    gap: 8px;
+}
+.slider-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(246,242,232,0.42);
+    transition: .25s;
+}
+.slider-dot.active {
+    width: 26px;
+    border-radius: 99px;
+    background: var(--gold);
+}
+
+/* المحتوى الرئيسي */
+.container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 56px 24px;
+    display: grid;
+    gap: 56px;
+}
+
+.sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+}
+.sec-num {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--gold-text);
+    letter-spacing: 1px;
+}
+.sec-head h2 {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--gold-text);
+}
+
+.lead {
+    font-size: 15.5px;
+    color: var(--muted);
+    max-width: 820px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+.tag {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--gold-text);
+    padding: 7px 15px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(0,0,0,0.06);
+}
+
+.card-media {
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+    background: var(--surface-soft);
+    display: grid;
+    place-items: center;
+}
+.card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .45s ease;
+}
+.card:hover .card-media img {
+    transform: scale(1.09);
+}
+
+.card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+.card-meta {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold-text);
+}
+.card-body h3 {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--gold-text);
+    overflow-wrap: anywhere;
+}
+.card-body p {
+    font-size: 13.8px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    border: 1px dashed var(--line);
+    border-radius: 14px;
+    padding: 24px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    background: var(--surface);
+}
+
+/* الفوتر + النقطة الصغيرة المخفية */
+footer {
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+    padding: 28px 24px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    position: relative;
+}
+
+.stealth-dot {
+    background: transparent;
+    border: 0;
+    color: var(--gold-text);
+    opacity: 0.25;
+    font-size: 20px;
+    line-height: 1;
+    padding: 4px 8px;
+    margin-top: 4px;
+    transition: opacity .2s;
+}
+.stealth-dot:hover { opacity: 1; }
+
+/* معاينة الصورة الكبيرة (Lightbox) */
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(8, 14, 11, 0.9);
+    backdrop-filter: blur(4px);
+    padding: 24px;
+    align-items: center;
+    justify-content: center;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+    max-width: min(92vw, 1000px);
+    max-height: 86vh;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+.lightbox button {
+    position: absolute;
+    top: 20px;
+    left: 24px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #f6f2e8;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 24px;
+}
+
+/* لوحة إدارة المحتوى المخفية */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    background: rgba(10, 18, 14, 0.72);
+    backdrop-filter: blur(4px);
+    padding: 20px;
+    overflow-y: auto;
+}
+.modal.open { display: block; }
+
+.modal-card {
+    max-width: 760px;
+    margin: 24px auto;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 26px;
+    position: relative;
+}
+.close-x {
+    position: absolute;
+    left: 18px;
+    top: 14px;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-size: 26px;
+}
+
+.panel {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 16px;
+}
+.panel h3 {
+    font-size: 15px;
+    color: var(--gold-text);
+    margin-bottom: 10px;
+}
+
+label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 9px 12px;
+    margin-top: 4px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13.5px;
+}
+textarea { min-height: 82px; resize: vertical; }
+
+.btn {
+    border: 0;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 10px;
+}
+.btn-primary { background: var(--accent); color: #f6f2e8; }
+.btn-primary:hover { background: var(--accent-2); }
+.btn-danger { background: var(--danger); color: #f6f2e8; padding: 4px 10px; font-size: 12px; margin-top: 0; }
+.btn-ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line); padding: 4px 10px; font-size: 12px; margin-top: 0; }
+
+.row-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-top: 8px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+.row-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+.thumbs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+}
+.thumb {
+    position: relative;
+    height: 70px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.thumb button {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(180,35,24,0.92);
+    color: #f6f2e8;
+    font-size: 13px;
+}
+
+.toast {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: #16241d;
+    color: #f6f2e8;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s;
+    z-index: 300;
+}
+.toast.show { opacity: 1; }
+
+@media (max-width: 860px) {
+    .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+    .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    .topbar-inner { padding: 0 12px; gap: 8px; }
+    .brand { display: none; }
+    .hero-inner { padding: 54px 18px; }
+    .container { padding: 40px 18px; }
+}
+@media print {
+    .topbar, .slider-dots, .stealth-dot, .modal, .lightbox, .toast { display: none !important; }
+    body { background: #fbf9f4; color: #1a2821; }
+    .hero { min-height: 260px; }
+    .card { break-inside: avoid; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- شريط علوي واحد بالترتيب -->
+<header class="topbar" id="topbar">
+    <div class="topbar-inner">
+        <div class="brand">بسام الحسين</div>
+
+        <nav class="nav-links" id="topNav"></nav>
+
+        <div class="top-actions">
+            <button type="button" class="icon-btn theme-toggle" id="themeBtn" title="تبديل التباين" aria-label="تبديل التباين">🌗</button>
+            <button type="button" class="icon-btn" id="printBtn">PDF</button>
+        </div>
+    </div>
+</header>
+
+<!-- الواجهة الافتتاحية + سلايدر خلفيات (2.5 ثانية) -->
+<section class="hero" id="home">
+    <div class="hero-slides" id="heroSlides"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-inner">
+        <div class="hero-text">
+            <span class="hero-kicker">ملف شخصي وعرض صفي</span>
+            <h1>بسام صالح الحسين</h1>
+            <p>
+                طالب في الصف الأول الثانوي بثانوية محمد بن إبراهيم الخضير للموهوبين برياض الخبراء —
+                أهتم بالرياضيات التنافسية، علوم الحاسب، الأنظمة المدمجة، والفيزياء الفلكية (علوم الفيزياء والأرض).
+            </p>
+        </div>
+
+        <div class="hero-avatar" id="heroAvatar" title="انقر للتكبير">ب</div>
+    </div>
+
+    <div class="slider-dots" id="sliderDots"></div>
+</section>
+
+<!-- الأقسام تُرتب تلقائياً من الإدارة (الأخبار أولاً افتراضياً) -->
+<main class="container" id="sectionsContainer"></main>
+
+<footer>
+    <div>بسام صالح الحسين — ثانوية محمد بن إبراهيم الخضير للموهوبين</div>
+    <button type="button" class="stealth-dot" id="stealthAdminBtn" title="" aria-label="إدارة المحتوى">·</button>
+</footer>
+
+<!-- نافذة معاينة الصورة الكبيرة -->
+<div class="lightbox" id="lightbox">
+    <button type="button" id="closeLightbox" aria-label="إغلاق">×</button>
+    <img id="lightboxImg" src="" alt="معاينة الصورة">
+</div>
+
+<!-- لوحة إدارة المحتوى المخفية (النقطة الصغيرة أو Ctrl+Shift+A) -->
+<div class="modal" id="cmsModal" role="dialog" aria-modal="true" aria-labelledby="cmsTitle">
+    <div class="modal-card">
+        <button type="button" class="close-x" id="closeCmsBtn" aria-label="إغلاق">×</button>
+        <h2 id="cmsTitle" style="font-size:20px; color:var(--gold-text);">لوحة إدارة المحتوى</h2>
+
+        <div class="panel">
+            <h3>1. ترتيب الأقسام بدون برمجة</h3>
+            <div id="orderSectionsList"></div>
+        </div>
+
+        <div class="panel">
+            <h3>2. صورتك الشخصية</h3>
+            <label for="avatarFile">رفع صورة من الجهاز</label>
+            <input type="file" id="avatarFile" accept="image/*">
+            <button type="button" class="btn btn-danger" id="clearAvatarBtn" style="margin-top:10px;">إزالة الصورة</button>
+        </div>
+
+        <div class="panel">
+            <h3>3. صور سلايدر الخلفية (تتبدل كل 2.5 ثانية)</h3>
+            <label for="slideFile">رفع صورة من الجهاز</label>
+            <input type="file" id="slideFile" accept="image/*">
+            <label for="slideUrl">أو رابط صورة مباشر</label>
+            <input type="url" id="slideUrl" placeholder="https://...">
+            <button type="button" class="btn btn-primary" id="addSlideBtn">إضافة للسلايدر</button>
+            <div class="thumbs" id="slideThumbs"></div>
+        </div>
+
+        <div class="panel">
+            <h3>4. إضافة عنصر (أخبار / مشاريع / إنجازات / قسم مضاف)</h3>
+            <label for="itemTarget">القسم</label>
+            <select id="itemTarget"></select>
+            <label for="itemMeta">التاريخ أو التصنيف (اختياري)</label>
+            <input type="text" id="itemMeta" placeholder="مثال: 2026">
+            <label for="itemTitle">العنوان</label>
+            <input type="text" id="itemTitle" placeholder="اكتب العنوان هنا">
+            <label for="itemDesc">الوصف</label>
+            <textarea id="itemDesc" placeholder="اكتب التفاصيل هنا..."></textarea>
+            <label for="itemFile">صورة للبطاقة من الجهاز (اختياري)</label>
+            <input type="file" id="itemFile" accept="image/*">
+            <label for="itemUrl">أو رابط صورة (اختياري)</label>
+            <input type="url" id="itemUrl" placeholder="https://...">
+            <button type="button" class="btn btn-primary" id="addItemBtn">نشر وإضافة</button>
+        </div>
+
+        <div class="panel">
+            <h3>5. إضافة قسم جديد بالكامل</h3>
+            <label for="newSecTitle">اسم القسم</label>
+            <input type="text" id="newSecTitle" placeholder="مثال: القراءات العلمية">
+            <button type="button" class="btn btn-primary" id="addSecBtn">إضافة القسم</button>
+        </div>
+
+        <div class="panel">
+            <h3>6. حذف العناصر الحالية</h3>
+            <div id="manageItemsList"></div>
+        </div>
+
+        <div class="panel">
+            <h3>7. نسخة احتياطية (JSON)</h3>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <button type="button" class="btn btn-ghost" id="exportBtn">تصدير JSON</button>
+                <label for="importInput" class="btn btn-ghost" style="cursor:pointer; display:inline-block;">استيراد JSON</label>
+                <input type="file" id="importInput" accept="application/json" style="display:none;">
+                <button type="button" class="btn btn-ghost" id="resetBtn">استعادة الافتراضي</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = "bassam_portfolio_order_v1";
+const THEME_KEY = "bassam_portfolio_theme";
+
+const defaults = {
+    avatar: "",
+    slides: [
+        "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80",
+        "https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=1600&q=80"
+    ],
+    /* الأخبار أولاً افتراضياً، والإنجازات في الآخر */
+    sectionOrder: ["news", "about", "projects", "achievements"],
+    customTitles: {},
+    about: {
+        lead: "أركز على بناء فهم عميق يربط بين الرياضيات والبرمجة والأنظمة المدمجة، وتطوير نماذج عملية وتقنية قابلة للعرض والتجربة في المشاريع المدرسية والمسابقات.",
+        tags: [
+            "الرياضيات التنافسية",
+            "علوم الحاسب",
+            "الأنظمة المدمجة (Arduino)",
+            "الفيزياء الفلكية",
+            "علوم الفيزياء والأرض",
+            "التحقيق الجنائي الرقمي"
+        ]
+    },
+    news: [
+        { id: "n1", meta: "2026", title: "تطوير الملف الشخصي والمشاريع", desc: "توثيق الأعمال والمشاريع العلمية في قالب هادئ ومناسب للعرض الصفي.", img: "" }
+    ],
+    projects: [
+        { id: "p1", meta: "أنظمة مدمجة", title: "رادار بالموجات فوق الصوتية", desc: "نموذج أولي باستخدام Arduino ومحرك سيرفو وحساس مسافة.", img: "" },
+        { id: "p2", meta: "ذكاء اصطناعي", title: "نموذج كشف الحرائق", desc: "نموذج تجريبي يركز على رصد الحرائق وتحليل احتمالات السبب.", img: "" },
+        { id: "p3", meta: "تطوير ويب", title: "بوابة رياض الخبراء", desc: "مشروع مدرسي بالتعاون مع أسامة الحربي وبإشراف المعلم دخيل الله الحربي.", img: "" }
+    ],
+    achievements: [
+        { id: "a1", meta: "تكريم", title: "شهادة شكر وتقدير — جامعة القصيم", desc: "تقدير للمشاركة الفاعلة في البرنامج الصيفي الإثرائي.", img: "" },
+        { id: "a2", meta: "تكريم", title: "شهادة شكر وتقدير — المركز العلمي في القصيم", desc: "تقدير للمشاركة في الأنشطة العلمية.", img: "" },
+        { id: "a3", meta: "برنامج إثرائي", title: "التحقيق الجنائي الرقمي", desc: "إتمام مسار التحقيق الجنائي الرقمي ضمن البرنامج الإثرائي بجامعة القصيم.", img: "" }
+    ],
+    customSections: []
+};
+
+const BUILTIN_LABELS = {
+    news: "الأخبار",
+    about: "النبذة",
+    projects: "المشاريع",
+    achievements: "الإنجازات"
+};
+
+function loadState() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaults);
+        const p = JSON.parse(raw);
+        return {
+            avatar: p.avatar || "",
+            slides: Array.isArray(p.slides) && p.slides.length ? p.slides : [...defaults.slides],
+            sectionOrder: Array.isArray(p.sectionOrder) && p.sectionOrder.length ? p.sectionOrder : [...defaults.sectionOrder],
+            customTitles: p.customTitles || {},
+            about: p.about || structuredClone(defaults.about),
+            news: Array.isArray(p.news) ? p.news : [...defaults.news],
+            projects: Array.isArray(p.projects) ? p.projects : [...defaults.projects],
+            achievements: Array.isArray(p.achievements) ? p.achievements : [...defaults.achievements],
+            customSections: Array.isArray(p.customSections) ? p.customSections : []
+        };
+    } catch {
+        return structuredClone(defaults);
+    }
+}
+
+let state = loadState();
+let slideIndex = 0;
+let slideTimer = null;
+
+function saveState() {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+        showToast("تعذر الحفظ — قد يكون حجم الصور كبيراً");
+    }
+}
+
+function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+/* زر التباين (إيموجي نص قمر / نص شمس) */
+const themeBtn = document.getElementById("themeBtn");
+function syncThemeIcon() {
+    const isDark = document.body.classList.contains("dark");
+    themeBtn.textContent = isDark ? "🌓" : "🌗";
+}
+if (localStorage.getItem(THEME_KEY) === "dark") {
+    document.body.classList.add("dark");
+}
+syncThemeIcon();
+
+themeBtn.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+    localStorage.setItem(THEME_KEY, document.body.classList.contains("dark") ? "dark" : "light");
+    syncThemeIcon();
+});
+document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+/* نزول تلقائي دقيق عند الضغط على أي قسم */
+function scrollToSection(id) {
+    const target = document.getElementById(id);
+    if (!target) return;
+    const barHeight = document.getElementById("topbar").offsetHeight || 60;
+    const y = target.getBoundingClientRect().top + window.scrollY - barHeight - 14;
+    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    setActiveNav(id);
+}
+
+function setActiveNav(id) {
+    document.querySelectorAll("#topNav a").forEach(a => {
+        a.classList.toggle("active", a.dataset.target === id);
+    });
+}
+
+document.getElementById("topNav").addEventListener("click", e => {
+    const link = e.target.closest("a[data-target]");
+    if (!link) return;
+    e.preventDefault();
+    scrollToSection(link.dataset.target);
+});
+
+window.addEventListener("scroll", () => {
+    const barHeight = document.getElementById("topbar").offsetHeight || 60;
+    const sections = [...document.querySelectorAll("#sectionsContainer section[id]")];
+    let current = "";
+    for (const s of sections) {
+        if (s.getBoundingClientRect().top <= barHeight + 90) current = s.id;
+    }
+    if (current) setActiveNav(current);
+}, { passive: true });
+
+/* معاينة الصورة */
+function openLightbox(src) {
+    if (!src) return;
+    document.getElementById("lightboxImg").src = src;
+    document.getElementById("lightbox").classList.add("open");
+}
+function closeLightbox() {
+    document.getElementById("lightbox").classList.remove("open");
+}
+document.getElementById("closeLightbox").addEventListener("click", closeLightbox);
+document.getElementById("lightbox").addEventListener("click", e => {
+    if (e.target.id === "lightbox") closeLightbox();
+});
+
+function readFile(file) {
+    return new Promise((res, rej) => {
+        const r = new FileReader();
+        r.onload = () => res(r.result);
+        r.onerror = rej;
+        r.readAsDataURL(file);
+    });
+}
+
+/* الصورة الشخصية */
+function renderAvatar() {
+    const box = document.getElementById("heroAvatar");
+    box.innerHTML = "";
+    if (state.avatar) {
+        const img = document.createElement("img");
+        img.src = state.avatar;
+        img.alt = "بسام صالح الحسين";
+        box.appendChild(img);
+        box.onclick = () => openLightbox(state.avatar);
+    } else {
+        box.textContent = "ب";
+        box.onclick = null;
+    }
+}
+
+/* سلايدر الخلفية (كل 2.5 ثانية) */
+function renderSlider() {
+    const wrap = document.getElementById("heroSlides");
+    const dots = document.getElementById("sliderDots");
+    const thumbs = document.getElementById("slideThumbs");
+    wrap.innerHTML = "";
+    dots.innerHTML = "";
+    thumbs.innerHTML = "";
+
+    state.slides.forEach((src, i) => {
+        const s = document.createElement("div");
+        s.className = "hero-slide" + (i === slideIndex ? " active" : "");
+        s.style.backgroundImage = `url('${src}')`;
+        wrap.appendChild(s);
+
+        const d = document.createElement("button");
+        d.type = "button";
+        d.className = "slider-dot" + (i === slideIndex ? " active" : "");
+        d.addEventListener("click", () => {
+            slideIndex = i;
+            updateSlideActive();
+            restartSlider();
+        });
+        dots.appendChild(d);
+
+        const t = document.createElement("div");
+        t.className = "thumb";
+        const img = document.createElement("img");
+        img.src = src;
+        const del = document.createElement("button");
+        del.type = "button";
+        del.textContent = "×";
+        del.addEventListener("click", () => {
+            if (state.slides.length <= 1) return showToast("يجب بقاء صورة واحدة على الأقل");
+            state.slides.splice(i, 1);
+            slideIndex = 0;
+            saveState();
+            renderSlider();
+        });
+        t.append(img, del);
+        thumbs.appendChild(t);
+    });
+    restartSlider();
+}
+
+function updateSlideActive() {
+    document.querySelectorAll(".hero-slide").forEach((el, i) => el.classList.toggle("active", i === slideIndex));
+    document.querySelectorAll(".slider-dot").forEach((el, i) => el.classList.toggle("active", i === slideIndex));
+}
+
+function restartSlider() {
+    if (slideTimer) clearInterval(slideTimer);
+    if (state.slides.length <= 1) return;
+    slideTimer = setInterval(() => {
+        slideIndex = (slideIndex + 1) % state.slides.length;
+        updateSlideActive();
+    }, 2500);
+}
+
+function getSectionLabel(key) {
+    if (BUILTIN_LABELS[key]) return BUILTIN_LABELS[key];
+    if (key.startsWith("custom:")) {
+        const id = key.replace("custom:", "");
+        const sec = state.customSections.find(s => s.id === id);
+        return sec ? sec.title : "قسم مضاف";
+    }
+    return key;
+}
+
+function renderCardGrid(list, gridEl, isTwoCol) {
+    gridEl.className = isTwoCol ? "grid-2" : "grid-3";
+    gridEl.innerHTML = "";
+    if (!list.length) {
+        gridEl.innerHTML = `<div class="empty-state">لا توجد عناصر في هذا القسم حالياً.</div>`;
+        return;
+    }
+    list.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "card";
+        if (item.img) {
+            const media = document.createElement("div");
+            media.className = "card-media";
+            const img = document.createElement("img");
+            img.src = item.img;
+            img.alt = item.title;
+            media.appendChild(img);
+            media.addEventListener("click", () => openLightbox(item.img));
+            card.appendChild(media);
+        }
+        const body = document.createElement("div");
+        body.className = "card-body";
+        if (item.meta) {
+            const m = document.createElement("div");
+            m.className = "card-meta";
+            m.textContent = item.meta;
+            body.appendChild(m);
+        }
+        const h3 = document.createElement("h3");
+        h3.textContent = item.title;
+        const p = document.createElement("p");
+        p.textContent = item.desc || "";
+        body.append(h3, p);
+        card.appendChild(body);
+        gridEl.appendChild(card);
+    });
+}
+
+function renderSectionsAndNav() {
+    const container = document.getElementById("sectionsContainer");
+    const nav = document.getElementById("topNav");
+    container.innerHTML = "";
+    nav.innerHTML = "";
+
+    /* تأكد من وجود كل الأقسام الأساسية والمضافة في الترتيب */
+    const validKeys = new Set([
+        "news", "about", "projects", "achievements",
+        ...state.customSections.map(s => "custom:" + s.id)
+    ]);
+    state.sectionOrder = state.sectionOrder.filter(k => validKeys.has(k));
+    validKeys.forEach(k => {
+        if (!state.sectionOrder.includes(k)) state.sectionOrder.push(k);
+    });
+
+    state.sectionOrder.forEach((key, idx) => {
+        const num = String(idx + 1).padStart(2, "0");
+        const title = getSectionLabel(key);
+        const domId = key.startsWith("custom:") ? key.replace("custom:", "") : key;
+
+        /* رابط في الشريط العلوي */
+        const a = document.createElement("a");
+        a.href = `#${domId}`;
+        a.dataset.target = domId;
+        a.textContent = title;
+        nav.appendChild(a);
+
+        /* القسم نفسه */
+        const sec = document.createElement("section");
+        sec.id = domId;
+        sec.innerHTML = `
+            <div class="sec-head">
+                <span class="sec-num">${num}</span>
+                <h2></h2>
+            </div>
+        `;
+        sec.querySelector("h2").textContent = title;
+
+        if (key === "about") {
+            const p = document.createElement("p");
+            p.className = "lead";
+            p.textContent = state.about.lead || "";
+            const tags = document.createElement("div");
+            tags.className = "tags";
+            (state.about.tags || []).forEach(t => {
+                const span = document.createElement("span");
+                span.className = "tag";
+                span.textContent = t;
+                tags.appendChild(span);
+            });
+            sec.append(p, tags);
+        } else if (key.startsWith("custom:")) {
+            const id = key.replace("custom:", "");
+            const cSec = state.customSections.find(s => s.id === id);
+            const grid = document.createElement("div");
+            renderCardGrid((cSec && cSec.items) || [], grid, false);
+            sec.appendChild(grid);
+        } else {
+            const grid = document.createElement("div");
+            renderCardGrid(state[key] || [], grid, key === "news");
+            sec.appendChild(grid);
+        }
+
+        container.appendChild(sec);
+    });
+}
+
+function populateTargetSelect() {
+    const sel = document.getElementById("itemTarget");
+    const prev = sel.value;
+    sel.innerHTML = `
+        <option value="news">الأخبار</option>
+        <option value="projects">المشاريع</option>
+        <option value="achievements">الإنجازات</option>
+    `;
+    state.customSections.forEach(sec => {
+        const opt = document.createElement("option");
+        opt.value = `custom:${sec.id}`;
+        opt.textContent = sec.title;
+        sel.appendChild(opt);
+    });
+    if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+}
+
+function renderAdminLists() {
+    /* 1. ترتيب الأقسام */
+    const orderWrap = document.getElementById("orderSectionsList");
+    orderWrap.innerHTML = "";
+    state.sectionOrder.forEach((key, idx) => {
+        const row = document.createElement("div");
+        row.className = "row-item";
+        const span = document.createElement("span");
+        span.textContent = `${idx + 1}. ${getSectionLabel(key)}`;
+
+        const acts = document.createElement("div");
+        acts.className = "row-actions";
+
+        const up = document.createElement("button");
+        up.type = "button";
+        up.className = "btn btn-ghost";
+        up.textContent = "↑";
+        up.disabled = idx === 0;
+        up.addEventListener("click", () => {
+            [state.sectionOrder[idx - 1], state.sectionOrder[idx]] = [state.sectionOrder[idx], state.sectionOrder[idx - 1]];
+            saveState();
+            renderAll();
+        });
+
+        const down = document.createElement("button");
+        down.type = "button";
+        down.className = "btn btn-ghost";
+        down.textContent = "↓";
+        down.disabled = idx === state.sectionOrder.length - 1;
+        down.addEventListener("click", () => {
+            [state.sectionOrder[idx + 1], state.sectionOrder[idx]] = [state.sectionOrder[idx], state.sectionOrder[idx + 1]];
+            saveState();
+            renderAll();
+        });
+
+        acts.append(up, down);
+
+        if (key.startsWith("custom:")) {
+            const delSec = document.createElement("button");
+            delSec.type = "button";
+            delSec.className = "btn btn-danger";
+            delSec.textContent = "حذف";
+            delSec.addEventListener("click", () => {
+                const id = key.replace("custom:", "");
+                state.customSections = state.customSections.filter(s => s.id !== id);
+                state.sectionOrder = state.sectionOrder.filter(k => k !== key);
+                saveState();
+                renderAll();
+                showToast("تم حذف القسم");
+            });
+            acts.appendChild(delSec);
+        }
+
+        row.append(span, acts);
+        orderWrap.appendChild(row);
+    });
+
+    /* 6. حذف العناصر */
+    const wrap = document.getElementById("manageItemsList");
+    wrap.innerHTML = "";
+    const labels = { news: "خبر", projects: "مشروع", achievements: "إنجاز" };
+    ["news", "projects", "achievements"].forEach(k => {
+        state[k].forEach((item, i) => {
+            const row = document.createElement("div");
+            row.className = "row-item";
+            const span = document.createElement("span");
+            span.textContent = `[${labels[k]}] ${item.title}`;
+            const del = document.createElement("button");
+            del.type = "button";
+            del.className = "btn btn-danger";
+            del.textContent = "حذف";
+            del.addEventListener("click", () => {
+                state[k].splice(i, 1);
+                saveState();
+                renderAll();
+                showToast("تم الحذف");
+            });
+            row.append(span, del);
+            wrap.appendChild(row);
+        });
+    });
+
+    state.customSections.forEach((sec, sIdx) => {
+        (sec.items || []).forEach((item, iIdx) => {
+            const row = document.createElement("div");
+            row.className = "row-item";
+            const span = document.createElement("span");
+            span.textContent = `[${sec.title}] ${item.title}`;
+            const del = document.createElement("button");
+            del.type = "button";
+            del.className = "btn btn-danger";
+            del.textContent = "حذف";
+            del.addEventListener("click", () => {
+                state.customSections[sIdx].items.splice(iIdx, 1);
+                saveState();
+                renderAll();
+                showToast("تم الحذف");
+            });
+            row.append(span, del);
+            wrap.appendChild(row);
+        });
+    });
+}
+
+function renderAll() {
+    renderAvatar();
+    renderSlider();
+    renderSectionsAndNav();
+    populateTargetSelect();
+    renderAdminLists();
+}
+
+/* فتح وإغلاق لوحة الإدارة المخفية */
+const cmsModal = document.getElementById("cmsModal");
+const openCms = () => { populateTargetSelect(); renderAdminLists(); cmsModal.classList.add("open"); };
+const closeCms = () => cmsModal.classList.remove("open");
+
+document.getElementById("stealthAdminBtn").addEventListener("click", openCms);
+document.getElementById("closeCmsBtn").addEventListener("click", closeCms);
+cmsModal.addEventListener("click", e => { if (e.target === cmsModal) closeCms(); });
+document.addEventListener("keydown", e => {
+    if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") {
+        e.preventDefault();
+        openCms();
+    } else if (e.key === "Escape") {
+        closeLightbox();
+        closeCms();
+    }
+});
+
+/* أحداث الإدارة */
+document.getElementById("avatarFile").addEventListener("change", async e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    state.avatar = await readFile(file);
+    saveState();
+    renderAvatar();
+    showToast("تم تحديث صورتك الشخصية");
+});
+document.getElementById("clearAvatarBtn").addEventListener("click", () => {
+    state.avatar = "";
+    document.getElementById("avatarFile").value = "";
+    saveState();
+    renderAvatar();
+    showToast("تمت إزالة الصورة");
+});
+
+document.getElementById("addSlideBtn").addEventListener("click", async () => {
+    const file = document.getElementById("slideFile").files[0];
+    const url = document.getElementById("slideUrl").value.trim();
+    if (!file && !url) return showToast("اختر صورة أو ضع رابطاً");
+    const src = file ? await readFile(file) : url;
+    state.slides.push(src);
+    document.getElementById("slideFile").value = "";
+    document.getElementById("slideUrl").value = "";
+    saveState();
+    renderSlider();
+    showToast("تمت إضافة الصورة للسلايدر");
+});
+
+document.getElementById("addSecBtn").addEventListener("click", () => {
+    const title = document.getElementById("newSecTitle").value.trim();
+    if (!title) return showToast("اكتب اسم القسم");
+    const id = "sec_" + Date.now();
+    state.customSections.push({ id, title, items: [] });
+    state.sectionOrder.push("custom:" + id);
+    document.getElementById("newSecTitle").value = "";
+    saveState();
+    renderAll();
+    showToast("تمت إضافة القسم");
+});
+
+document.getElementById("addItemBtn").addEventListener("click", async () => {
+    const target = document.getElementById("itemTarget").value;
+    const meta = document.getElementById("itemMeta").value.trim();
+    const title = document.getElementById("itemTitle").value.trim();
+    const desc = document.getElementById("itemDesc").value.trim();
+    const file = document.getElementById("itemFile").files[0];
+    const url = document.getElementById("itemUrl").value.trim();
+    if (!title) return showToast("اكتب العنوان أولاً");
+
+    const img = file ? await readFile(file) : url;
+    const item = { id: "it_" + Date.now(), meta, title, desc, img };
+
+    if (target.startsWith("custom:")) {
+        const id = target.replace("custom:", "");
+        const sec = state.customSections.find(s => s.id === id);
+        if (sec) {
+            sec.items = sec.items || [];
+            sec.items.unshift(item);
+        }
+    } else {
+        state[target].unshift(item);
+    }
+
+    document.getElementById("itemMeta").value = "";
+    document.getElementById("itemTitle").value = "";
+    document.getElementById("itemDesc").value = "";
+    document.getElementById("itemFile").value = "";
+    document.getElementById("itemUrl").value = "";
+    saveState();
+    renderAll();
+    showToast("تم النشر بنجاح");
+});
+
+document.getElementById("exportBtn").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "bassam-portfolio-backup.json";
+    a.click();
+    URL.revokeObjectURL(url);
+});
+
+document.getElementById("importInput").addEventListener("change", async e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+        const parsed = JSON.parse(await file.text());
+        state = { ...structuredClone(defaults), ...parsed };
+        saveState();
+        renderAll();
+        showToast("تم استيراد النسخة بنجاح");
+    } catch {
+        showToast("ملف JSON غير صالح");
+    }
+    e.target.value = "";
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+    state = structuredClone(defaults);
+    saveState();
+    renderAll();
+    showToast("تمت استعادة الافتراضي");
+});
+
+renderAll();
+</script>
+</body>
+</html>
