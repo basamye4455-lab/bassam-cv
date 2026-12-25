@@ -485,6 +485,10 @@ footer {
     padding: 26px;
     position: relative;
 }
+.modal-card.pin-card {
+    max-width: 400px;
+    margin: 14vh auto;
+}
 .close-x {
     position: absolute;
     left: 18px;
@@ -493,6 +497,14 @@ footer {
     background: none;
     color: var(--muted);
     font-size: 26px;
+}
+
+.pin-error {
+    color: var(--danger);
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-top: 8px;
+    min-height: 20px;
 }
 
 .panel {
@@ -671,6 +683,18 @@ textarea { min-height: 82px; resize: vertical; }
     <img id="lightboxImg" src="" alt="معاينة الصورة">
 </div>
 
+<!-- نافذة رمز الدخول للإشراف -->
+<div class="modal" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+    <div class="modal-card pin-card">
+        <button type="button" class="close-x" id="closePinBtn" aria-label="إغلاق">×</button>
+        <h2 id="pinTitle" style="font-size:19px; color:var(--gold-text);">دخول الإشراف</h2>
+        <label for="pinInput">أدخل رمز الدخول</label>
+        <input type="password" id="pinInput" placeholder="••••••••••" autocomplete="current-password">
+        <div class="pin-error" id="pinError"></div>
+        <button type="button" class="btn btn-primary" id="pinSubmitBtn" style="width:100%;">دخول</button>
+    </div>
+</div>
+
 <!-- لوحة إدارة المحتوى المخفية (النقطة الصغيرة أو Ctrl+Shift+A) -->
 <div class="modal" id="cmsModal" role="dialog" aria-modal="true" aria-labelledby="cmsTitle">
     <div class="modal-card">
@@ -745,6 +769,8 @@ textarea { min-height: 82px; resize: vertical; }
 <script>
 const STORAGE_KEY = "bassam_portfolio_order_v1";
 const THEME_KEY = "bassam_portfolio_theme";
+const ADMIN_PIN = "1122334455";
+let isAdminUnlocked = false;
 
 const defaults = {
     avatar: "",
@@ -1225,10 +1251,50 @@ function renderAll() {
     renderAdminLists();
 }
 
-/* فتح وإغلاق لوحة الإدارة المخفية */
+/* فتح وإغلاق لوحة الإدارة المخفية مع رمز الدخول */
 const cmsModal = document.getElementById("cmsModal");
-const openCms = () => { populateTargetSelect(); renderAdminLists(); cmsModal.classList.add("open"); };
+const pinModal = document.getElementById("pinModal");
+const pinInput = document.getElementById("pinInput");
+const pinError = document.getElementById("pinError");
+
+const showCmsPanel = () => {
+    populateTargetSelect();
+    renderAdminLists();
+    cmsModal.classList.add("open");
+};
+
+const openPinModal = () => {
+    pinError.textContent = "";
+    pinInput.value = "";
+    pinModal.classList.add("open");
+    setTimeout(() => pinInput.focus(), 50);
+};
+
+const closePinModal = () => pinModal.classList.remove("open");
 const closeCms = () => cmsModal.classList.remove("open");
+
+const openCms = () => {
+    if (isAdminUnlocked) return showCmsPanel();
+    openPinModal();
+};
+
+document.getElementById("pinSubmitBtn").addEventListener("click", () => {
+    if (pinInput.value === ADMIN_PIN) {
+        isAdminUnlocked = true;
+        closePinModal();
+        showCmsPanel();
+        showToast("تم فتح لوحة الإدارة");
+    } else {
+        pinError.textContent = "رمز الدخول غير صحيح";
+    }
+});
+
+pinInput.addEventListener("keydown", e => {
+    if (e.key === "Enter") document.getElementById("pinSubmitBtn").click();
+});
+
+document.getElementById("closePinBtn").addEventListener("click", closePinModal);
+pinModal.addEventListener("click", e => { if (e.target === pinModal) closePinModal(); });
 
 document.getElementById("stealthAdminBtn").addEventListener("click", openCms);
 document.getElementById("closeCmsBtn").addEventListener("click", closeCms);
@@ -1239,6 +1305,7 @@ document.addEventListener("keydown", e => {
         openCms();
     } else if (e.key === "Escape") {
         closeLightbox();
+        closePinModal();
         closeCms();
     }
 });
